@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antagning.se</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f3f4f6;
+      color: #111827;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 430px;
+      background-color: #f6f7f8;
+      min-height: 100vh;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+      padding-bottom: 48px;
+      position: relative;
+    }
+
+    /* Top Header */
+    header {
+      background-color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      border-bottom: 1px solid #e5e7eb;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      width: 40px;
+      height: 40px;
+      background-color: #111827;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 900;
+      font-style: italic;
+      font-size: 24px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .nav-items {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: #1f2937;
+      cursor: pointer;
+      gap: 4px;
+      position: relative;
+    }
+
+    .nav-btn.active {
+      color: #0e6078;
+    }
+
+    .nav-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .heart-badge {
+      position: absolute;
+      top: -2px;
+      right: 4px;
+      color: #be185d;
+      font-size: 11px;
+    }
+
+    /* Submenu drawer under Mina sidor */
+    .subnav-drawer {
+      display: none;
+      background-color: #ffffff;
+      border-bottom: 1px solid #d1d5db;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+      position: relative;
+      z-index: 90;
+    }
+
+    .subnav-drawer.open {
+      display: block;
+    }
+
+    .subnav-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .subnav-name {
+      font-weight: 700;
+      font-size: 17px;
+      color: #111827;
+    }
+
+    .subnav-title-link {
+      color: #0e6078;
+      text-decoration: underline;
+      font-weight: 600;
+      font-size: 16px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .subnav-item {
+      width: 100%;
+      background: #ffffff;
+      border: none;
+      border-left: 4px solid transparent;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 15px 18px;
+      text-align: left;
+      font-size: 16px;
+      font-weight: 500;
+      color: #111827;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+    }
+
+    .subnav-item svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .subnav-item:hover {
+      background-color: #f8fafc;
+    }
+
+    .subnav-item.active {
+      background-color: #f4f8fa;
+      color: #0e6078;
+      font-weight: 700;
+      border-left-color: #0e6078;
+    }
+
+    .logout-wrap {
+      padding: 16px;
+      background: #ffffff;
+    }
+
+    .logout-btn {
+      width: 100%;
+      background: #ffffff;
+      border: 1.5px solid #374151;
+      border-radius: 4px;
+      padding: 12px 16px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #111827;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* Fullscreen Meny Overlay */
+    .menu-overlay {
+      display: none;
+      background-color: #ffffff;
+      padding: 16px;
+      min-height: 85vh;
+    }
+
+    .menu-overlay.open {
+      display: block;
+    }
+
+    .menu-link-row {
+      padding: 16px 4px;
+      border-bottom: 1px solid #e5e7eb;
+      font-size: 18px;
+      font-weight: 700;
+      color: #111827;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .menu-sublist {
+      display: none;
+      background-color: #f9fafb;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .menu-sublist.open {
+      display: block;
+    }
+
+    .menu-subitem {
+      padding: 13px 16px;
+      border-bottom: 1px solid #eceff1;
+      font-size: 15px;
+      color: #111827;
+      cursor: pointer;
+    }
+
+    .menu-subitem:hover {
+      background-color: #eef2f6;
+    }
+
+    .search-box {
+      margin-top: 20px;
+      border: 1.5px solid #1f2937;
+      border-radius: 4px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+    }
+
+    .search-box input {
+      border: none;
+      outline: none;
+      font-size: 15px;
+      width: 100%;
+    }
+
+    .search-btn {
+      margin-top: 12px;
+      width: 100%;
+      background-color: #0d5c75;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      padding: 13px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Views */
+    .view {
+      display: none;
+      padding: 20px 16px;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .page-h1 {
+      font-size: 26px;
+      font-weight: 800;
+      color: #111827;
+      margin-bottom: 14px;
+    }
+
+    .term-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .term-header h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .chevron {
+      width: 24px;
+      height: 24px;
+      color: #0e6078;
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .chevron.rotated {
+      transform: rotate(180deg);
+    }
+
+    .meta-info {
+      font-size: 15px;
+      line-height: 1.5;
+      margin-bottom: 18px;
+      color: #1f2937;
+    }
+
+    .meta-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: #0e6078;
+      text-decoration: underline;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    /* Alert Box */
+    .alert-box {
+      background-color: #fde699;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .alert-header {
+      padding: 15px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .alert-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .alert-content {
+      display: none;
+      padding: 12px 16px 16px;
+      font-size: 14px;
+      line-height: 1.5;
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .alert-content.open {
+      display: block;
+    }
+
+    /* Course Cards */
+    .course-card {
+      background-color: #ffffff;
+      border-radius: 4px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .title-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .rank-badge {
+      background-color: #e5e7eb;
+      color: #111827;
+      font-weight: 700;
+      font-size: 14px;
+      min-width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .course-title {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .course-details {
+      margin-top: 10px;
+      font-size: 15px;
+      line-height: 1.45;
+      color: #1f2937;
+    }
+
+    .spec-text {
+      margin-top: 10px;
+      font-size: 15px;
+    }
+
+    .status-antagen {
+      margin-top: 16px;
+      color: #15693b;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .reply-status {
+      margin-top: 12px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .reply-yes {
+      color: #15693b;
+      font-weight: 700;
+      font-size: 16px;
+      margin-top: 2px;
+    }
+
+    .status-obehorig {
+      margin-top: 16px;
+      color: #8b1e24;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .extra-details {
+      display: none;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #e5e7eb;
+      font-size: 14px;
+      color: #374151;
+      line-height: 1.5;
+    }
+
+    .extra-details.open {
+      display: block;
+    }
+
+    /* Mina val tabs & card */
+    .tabs-bar {
+      display: flex;
+      background: #ffffff;
+      border-bottom: 1px solid #d1d5db;
+      margin: -20px -16px 20px -16px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 14px 8px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #111827;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      border-bottom-color: #0e6078;
+      color: #0e6078;
+      font-weight: 700;
+    }
+
+    .info-card {
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 18px 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .info-card h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .info-card p {
+      font-size: 15px;
+      line-height: 1.5;
+      color: #1f2937;
+      margin-bottom: 10px;
+    }
+
+    .illustration-box {
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 24px 16px;
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    .action-outline-btn {
+      width: 100%;
+      background: #ffffff;
+      border: 1.5px solid #0e6078;
+      color: #0e6078;
+      border-radius: 4px;
+      padding: 13px 16px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    .field-label {
+      font-size: 14px;
+      color: #4b5563;
+      margin-top: 12px;
+    }
+
+    .field-value {
+      font-size: 16px;
+      font-weight: 600;
+      color: #111827;
+      margin-top: 2px;
+    }
+
+    .radio-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 15px;
+      line-height: 1.45;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #ffffff;
+      border-top: 1px solid #e5e7eb;
+      padding: 24px 16px 36px;
+      margin-top: 24px;
+    }
+
+    footer h3 {
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+
+    footer p {
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+
+    footer a {
+      display: block;
+      color: #0e6078;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      text-decoration: underline;
+    }
+
+    .uhr-badge {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid #e5e7eb;
+      font-size: 14px;
+      color: #374151;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 300;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #ffffff;
+      border-radius: 8px;
+      max-width: 360px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal h2 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .modal p {
+      font-size: 14px;
+      color: #4b5563;
+      margin-bottom: 16px;
+      line-height: 1.45;
+    }
+
+    .modal-close {
+      background-color: #0e6078;
+      color: #ffffff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 5px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Header -->
+    <header>
+      <button class="logo" onclick="showView('anmalan')" title="Startsida">A</button>
+      <div class="nav-items">
+        <button id="btn-mina-sidor" class="nav-btn active" onclick="toggleSubnav()">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+          </svg>
+          <span>Mina sidor</span>
+        </button>
+
+        <button id="btn-mina-val" class="nav-btn" onclick="showView('mina-val')">
+          <span class="heart-badge">♥</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M6 7h12l1 13H5L6 7z"/>
+            <path d="M9 7V5a3 3 0 0 1 6 0v2"/>
+          </svg>
+          <span>Mina val</span>
+        </button>
+
+        <button id="btn-meny" class="nav-btn" onclick="toggleMenu()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+          <span>Meny</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mina sidor Submenu -->
+    <div id="subnav-drawer" class="subnav-drawer">
+      <div class="subnav-header">
+        <span class="subnav-name">Ilyas Alaa</span>
+        <button class="subnav-title-link" onclick="showView('anmalan')">Mina sidor</button>
+      </div>
+
+      <button id="sub-anmalan" class="subnav-item" onclick="showView('anmalan')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="6" y="4" width="12" height="16" rx="1.5"/>
+          <line x1="9" y1="9" x2="15" y2="9"/>
+          <line x1="9" y1="13" x2="15" y2="13"/>
+        </svg>
+        <span>Anmälan</span>
+      </button>
+
+      <button id="sub-meddelanden" class="subnav-item" onclick="showView('meddelanden')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="5" width="18" height="14" rx="2"/>
+          <polyline points="3 7 12 13 21 7"/>
+        </svg>
+        <span>Meddelanden</span>
+      </button>
+
+      <button id="sub-meriter" class="subnav-item" onclick="showView('meriter')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="5" width="18" height="14" rx="2"/>
+          <line x1="7" y1="10" x2="12" y2="10"/>
+          <line x1="7" y1="14" x2="11" y2="14"/>
+          <circle cx="16.5" cy="12" r="2"/>
+        </svg>
+        <span>Meriter</span>
+      </button>
+
+      <button id="sub-profil" class="subnav-item active" onclick="showView('profil')">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+        </svg>
+        <span>Profil</span>
+      </button>
+
+      <div class="logout-wrap">
+        <button class="logout-btn" onclick="openModal('Logga ut', 'Du är nu utloggad från Antagning.se.')">
+          <span>Logga ut</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Meny Overlay -->
+    <div id="menu-overlay" class="menu-overlay">
+      <div class="menu-link-row" onclick="showView('mina-val')">
+        <span>Hitta utbildningar</span>
+        <span>›</span>
+      </div>
+
+      <div class="menu-link-row" onclick="toggleAccordion('m-betyg', 'm-betyg-plus')">
+        <span>Betyg och behörighet</span>
+        <span id="m-betyg-plus">+</span>
+      </div>
+      <div id="m-betyg" class="menu-sublist">
+        <div class="menu-subitem" onclick="showView('meriter')">Gymnasieskolan</div>
+        <div class="menu-subitem" onclick="showView('meriter')">Gymnasial vuxenutbildning</div>
+        <div class="menu-subitem" onclick="showView('meriter')">Ämnesbetyg (Gy25)</div>
+        <div class="menu-subitem" onclick="showView('meriter')">Utländsk gymnasieutbildning</div>
+        <div class="menu-subitem" onclick="showView('meriter')">Folkhögskola</div>
+        <div class="menu-subitem" onclick="showView('meriter')">Reell kompetens</div>
+        <div class="menu-subitem" onclick="showView('meriter')">International Baccalaureate</div>
+        <div class="menu-subitem" onclick="showView('meriter')">Behörighet</div>
+      </div>
+
+      <div class="menu-link-row" onclick="toggleAccordion('m-anmal', 'm-anmal-plus')">
+        <span>Anmäl dig så här</span>
+        <span id="m-anmal-plus">+</span>
+      </div>
+      <div id="m-anmal" class="menu-sublist">
+        <div class="menu-subitem" onclick="openModal('Viktiga datum', 'Sista anmälningsdag och svarsdatum visas på startsidan.')">Viktiga datum</div>
+        <div class="menu-subitem" onclick="openModal('Dags att göra en anmälan', 'Lägg till kurser och program under Mina val.')">Dags att göra en anmälan</div>
+        <div class="menu-subitem" onclick="showView('anmalan')">Prioritera – tänk på ordningen</div>
+        <div class="menu-subitem" onclick="showView('meriter')">Ladda upp rätt dokument</div>
+        <div class="menu-subitem" onclick="openModal('Anmälan till magister och master', 'Information om avancerad nivå.')">Anmälan till magister och master</div>
+        <div class="menu-subitem" onclick="showView('profil')">För dig med sekretessmarkerade personuppgifter</div>
+      </div>
+
+      <div class="menu-link-row" onclick="toggleAccordion('m-efter', 'm-efter-plus')">
+        <span>Efter anmälan</span>
+        <span id="m-efter-plus">+</span>
+      </div>
+      <div id="m-efter" class="menu-sublist">
+        <div class="menu-subitem" onclick="showView('anmalan')">Antagningsbesked och svar</div>
+        <div class="menu-subitem" onclick="showView('meddelanden')">Meddelanden från lärosäten</div>
+      </div>
+
+      <div class="menu-link-row" onclick="openModal('Om studier på högskolenivå', 'Information om högskolepoäng, studietakt och kurser.')">
+        <span>Om studier på högskolenivå</span>
+        <span>+</span>
+      </div>
+
+      <div class="menu-link-row" onclick="openModal('Vanliga frågor och svar', 'Här hittar du svar på vanliga frågor om anmälan och antagning.')">
+        <span>Vanliga frågor och svar</span>
+        <span>+</span>
+      </div>
+
+      <div class="menu-link-row" onclick="openModal('Om Antagning.se', 'Drivs av Universitets- och högskolerådet (UHR).')">
+        <span>Om Antagning.se</span>
+        <span>+</span>
+      </div>
+
+      <div class="search-box">
+        <span>🔍</span>
+        <input id="menu-search-input" type="text" placeholder="T.ex. viktiga datum" />
+      </div>
+      <button class="search-btn" onclick="runMenuSearch()">Sök</button>
+    </div>
+
+    <!-- VIEW 1: ANMÄLAN -->
+    <section id="view-anmalan" class="view">
+      <div class="term-header" onclick="toggleSection('term-body', 'term-chevron')">
+        <h2>Vårterminen 2027</h2>
+        <svg id="term-chevron" class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+      </div>
+
+      <div id="term-body">
+        <div class="meta-info">
+          <div>Anmälningsnummer: <strong>20534654</strong></div>
+          <div class="meta-links">
+            <span>Handläggning pågår</span>
+            <span>|</span>
+            <button class="link-btn" onclick="openModal('Ändra anmälan', 'Du kan ändra prioriteringsordning eller stryka val i din anmälan.')">Ändra anmälan</button>
+          </div>
+        </div>
+
+        <div class="alert-box">
+          <div class="alert-header" onclick="toggleSection('alert-content', 'alert-chevron')">
+            <div class="alert-title">
+              <span>⚠️</span>
+              <span>Kontrollera att allt stämmer</span>
+            </div>
+            <svg id="alert-chevron" class="chevron" style="color:#111827" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+          <div id="alert-content" class="alert-content">
+            Kontrollera att dina uppgifter och meriter stämmer. Du är antagen på förstahandsvalet och har svarat JA.
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div class="card-top" onclick="toggleSection('c1-extra', 'c1-chev')">
+            <div class="title-group">
+              <span class="rank-badge">1</span>
+              <h3 class="course-title">Senare del av Byggteknik, högskoleingenjör</h3>
+            </div>
+            <svg id="c1-chev" class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+          <div class="course-details">180 högskolepoäng, Malmö universitet, Studieort: Malmö</div>
+          <div class="spec-text">Specificering: Bilaga till anmälan krävs</div>
+          <div class="status-antagen">ANTAGEN</div>
+          <div class="reply-status">Du har svarat</div>
+          <div class="reply-yes">JA</div>
+          <div id="c1-extra" class="extra-details">
+            <p><strong>Anmälningskod:</strong> MAU-18402</p>
+            <p><strong>Studietakt:</strong> Helfart (100%), Dagtid</p>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div class="card-top" onclick="toggleSection('c2-extra', 'c2-chev')">
+            <div class="title-group">
+              <span class="rank-badge">2</span>
+              <h3 class="course-title">Internationell maskiningenjör</h3>
+            </div>
+            <svg id="c2-chev" class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+          <div class="course-details">180 högskolepoäng, Högskolan Väst, Studieort: TROLLHÄTTAN</div>
+          <div class="status-obehorig">OBEHÖRIG</div>
+          <div id="c2-extra" class="extra-details">
+            <p><strong>Anmälningskod:</strong> HV-91204</p>
+            <p><strong>Bedömning:</strong> Behörighetskravet är inte uppfyllt.</p>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div class="card-top" onclick="toggleSection('c3-extra', 'c3-chev')">
+            <div class="title-group">
+              <span class="rank-badge">3</span>
+              <h3 class="course-title">Medicin för ingenjörer</h3>
+            </div>
+            <svg id="c3-chev" class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+          <div class="course-details">6 högskolepoäng, Umeå universitet, Studieort: Umeå</div>
+          <div class="status-obehorig">OBEHÖRIG</div>
+          <div id="c3-extra" class="extra-details">
+            <p><strong>Anmälningskod:</strong> UMU-44019</p>
+            <p><strong>Bedömning:</strong> Behörighetskravet är inte uppfyllt.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: MINA VAL -->
+    <section id="view-mina-val" class="view">
+      <div class="tabs-bar">
+        <button id="tab-val-btn" class="tab-btn active" onclick="switchValTab('val')">🛍️ Mina val (0)</button>
+        <button id="tab-fav-btn" class="tab-btn" onclick="switchValTab('fav')">♥ Favoriter (2)</button>
+      </div>
+
+      <div id="tab-val-content">
+        <h2 class="page-h1">Mina valda utbildningar</h2>
+        <div class="info-card">
+          <h3>Inga valda utbildningar</h3>
+          <p>De utbildningar du lägger till hamnar här.</p>
+          <button class="link-btn" onclick="openModal('Lägg till utbildningar', 'Sök bland kurser och program för att lägga till i dina val.')">Lägg till utbildningar</button>
+          <p style="margin-top:12px;">Har du redan kommit igång med din anmälan, kan du istället fortsätta där du slutade.</p>
+          <button class="link-btn" onclick="showView('anmalan')">Fortsätt med anmälan</button>
+        </div>
+        <div class="illustration-box">
+          <div style="font-size:48px;">💻💭</div>
+          <p style="margin-top:8px; color:#4b5563; font-size:14px;">Inga aktiva utkast i listan just nu.</p>
+        </div>
+      </div>
+
+      <div id="tab-fav-content" style="display:none;">
+        <h2 class="page-h1">Favoriter (2)</h2>
+        <div class="info-card">
+          <h3>Byggteknik – högskoleingenjörsprogram</h3>
+          <p>Malmö universitet • 180 hp</p>
+        </div>
+        <div class="info-card">
+          <h3>Teknisk bastermin</h3>
+          <p>Jönköping University • 30 fup</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: MEDDELANDEN -->
+    <section id="view-meddelanden" class="view">
+      <h2 class="page-h1">Mina meddelanden</h2>
+      <div class="info-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; cursor:pointer;" onclick="toggleSection('msg-1', 'msg-1-chev')">
+          <div>
+            <div style="font-size:13px; color:#6b7280;">2026-10-06</div>
+            <h3 style="margin-top:2px;">Jönköping University</h3>
+            <p style="margin-bottom:0;">Teknisk bastermin: Byggnadsutformning med arkitektur</p>
+          </div>
+          <svg id="msg-1-chev" class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+        <div id="msg-1" class="extra-details">
+          <p><strong>Bedömning:</strong> Grundläggande behörighet</p>
+          <p>Din anmälan och dina meriter har granskats för utbildningen.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: MERITER -->
+    <section id="view-meriter" class="view">
+      <h2 class="page-h1">Mina meriter</h2>
+      <div class="info-card">
+        <h3>Just nu har du inga hämtade meriter att visa</h3>
+        <p>Här kan du se de meriter som vi känner till och som kommer att användas i antagningen.</p>
+        <p>Den här sidan uppdateras bara när du gör en ny anmälan, och det kan ta upp till två dagar efter att du sökt en kurs eller ett program. De meriter som uppdateras automatiskt är gymnasiebetyg, komvuxbetyg, resultat från högskoleprovet och meriter från universitet och högskola.</p>
+        <div class="illustration-box" style="padding:12px;">
+          <div style="font-size:44px;">🕒📚</div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>Om du ska ladda upp dokument</h3>
+        <p>Om det har gått ett par dagar sedan du gjorde din anmälan och du saknar vissa meriter så kan du behöva ladda upp dem manuellt.</p>
+        <button class="link-btn" onclick="openModal('Läs om att ladda upp rätt dokument', 'Kontrollera att dokumenten är tydliga, fullständiga och i PDF-format.')">Läs om att ladda upp rätt dokument</button>
+        <p style="margin-top:12px; font-weight:700;">Kom ihåg att</p>
+        <ul style="margin-left:18px; font-size:15px; line-height:1.5;">
+          <li>Dokumenten du skannar eller fotar av måste vara original, i färg och i läsbart skick.</li>
+          <li>Filerna du laddar upp måste vara i PDF-format.</li>
+        </ul>
+        <button class="action-outline-btn" onclick="openModal('Ladda upp dokument', 'Välj en PDF-fil från din enhet för att ladda upp meriter.')">
+          <span>Ladda upp dokument</span>
+          <span>➔</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 5: PROFIL -->
+    <section id="view-profil" class="view active">
+      <h2 class="page-h1">Min profil</h2>
+
+      <div class="info-card">
+        <h3>Ilyas Alaa</h3>
+        <h4 style="font-size:16px; margin-top:10px;">Kontaktuppgifter</h4>
+
+        <div class="field-label">E-postadress</div>
+        <div class="field-value">zmgx2006@gmail.com</div>
+        <button class="link-btn" style="margin-top:6px;" onclick="openModal('Ändra e-postadress', 'Här kan du uppdatera din e-postadress.')">Ändra e-postadress</button>
+
+        <div class="field-label">Mobilnummer</div>
+        <div class="field-value">+46 761136532</div>
+        <button class="link-btn" style="margin-top:6px;" onclick="openModal('Ändra mobilnummer', 'Här kan du uppdatera ditt mobilnummer.')">Ändra mobilnummer</button>
+
+        <div class="field-label">Adress</div>
+        <div class="field-value">SMEDJEGATAN 4 A LGH 1201<br>21421 MALMÖ</div>
+
+        <div style="background:#e6f0f5; padding:14px; border-radius:4px; margin-top:14px; font-size:14px; line-height:1.45;">
+          Din adress uppdateras automatiskt från folkbokföringen när du gör en anmälan. Om du behöver kan du även lägga till en tillfällig adress.
+        </div>
+        <button class="link-btn" style="margin-top:10px;" onclick="openModal('Lägg till tillfällig adress', 'Ange en tillfällig adress för postutskick.')">Lägg till tillfällig adress</button>
+      </div>
+
+      <div class="info-card">
+        <h3>Inställningar</h3>
+        <h4 style="font-size:16px; margin-top:8px;">Marknadsföring</h4>
+        <p style="font-size:14px;">Genom att fylla i "Ja" eller "Nej" väljer du om dina uppgifter ska finnas tillgängliga för direkt marknadsföring. Den svenska offentlighetsprincipen innebär att vi kan behöva lämna ut dina uppgifter även om du svarar nej, men då markerar vi att du inte vill bli kontaktad.</p>
+
+        <label class="radio-row">
+          <input type="radio" name="mkt" checked />
+          <span>Ja, jag godkänner att mina uppgifter används för direkt marknadsföring</span>
+        </label>
+        <label class="radio-row">
+          <input type="radio" name="mkt" />
+          <span>Nej, jag godkänner inte att mina uppgifter används för direkt marknadsföring</span>
+        </label>
+
+        <h4 style="font-size:16px; margin-top:18px;">Kommunicera med mig på</h4>
+        <label class="radio-row">
+          <input type="radio" name="lang" checked />
+          <span>Svenska</span>
+        </label>
+        <label class="radio-row">
+          <input type="radio" name="lang" />
+          <span>Engelska</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <h3>Kontakta oss</h3>
+      <p>Ring chatta eller mejla:</p>
+      <a href="#" onclick="openModal('Antagningsservice', 'Telefon och chatt via Antagning.se.'); return false;">Antagningsservice</a>
+      <a href="#" onclick="openModal('Vanliga frågor och svar', 'Öppnar vanliga frågor och svar.'); return false;">Vanliga frågor och svar</a>
+      <a href="#" onclick="openModal('Sveriges universitet och högskolor', 'Lista över svenska lärosäten.'); return false;">Sveriges universitet och högskolor</a>
+
+      <h3 style="margin-top:18px;">Om oss</h3>
+      <a href="#" onclick="openModal('Om antagning.se', 'Information om tjänsten.'); return false;">Om antagning.se</a>
+      <a href="#" onclick="openModal('Tillgänglighet', 'Tillgänglighetsredogörelse.'); return false;">Tillgänglighet</a>
+      <a href="#" onclick="openModal('Hantering av personuppgifter', 'Information om GDPR och personuppgifter.'); return false;">Hantering av personuppgifter</a>
+
+      <div class="uhr-badge">
+        <strong>Universitets- och högskolerådet</strong><br>
+        I samarbete med Sveriges universitet och högskolor
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal-backdrop" class="modal-backdrop" onclick="closeModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <h2 id="modal-title">Info</h2>
+      <p id="modal-text"></p>
+      <button class="modal-close" onclick="closeModal()">Stäng</button>
+    </div>
+  </div>
+
+  <script>
+    const views = ['anmalan', 'mina-val', 'meddelanden', 'meriter', 'profil'];
+
+    function setActiveSubnav(viewName) {
+      views.forEach(v => {
+        const btn = document.getElementById('sub-' + v);
+        if (btn) btn.classList.toggle('active', v === viewName);
+      });
+    }
+
+    function closeOverlays() {
+      document.getElementById('subnav-drawer').classList.remove('open');
+      document.getElementById('menu-overlay').classList.remove('open');
+      document.getElementById('btn-mina-sidor').classList.remove('active');
+      document.getElementById('btn-mina-val').classList.remove('active');
+      document.getElementById('btn-meny').classList.remove('active');
+    }
+
+    function showView(viewName) {
+      closeOverlays();
+      setActiveSubnav(viewName);
+      views.forEach(v => {
+        const el = document.getElementById('view-' + v);
+        if (el) el.classList.remove('active');
+      });
+      const target = document.getElementById('view-' + viewName);
+      if (target) target.classList.add('active');
+
+      if (viewName === 'mina-val') {
+        document.getElementById('btn-mina-val').classList.add('active');
+      } else {
+        document.getElementById('btn-mina-sidor').classList.add('active');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleSubnav() {
+      const drawer = document.getElementById('subnav-drawer');
+      const isOpen = drawer.classList.contains('open');
+      closeOverlays();
+      if (!isOpen) {
+        drawer.classList.add('open');
+        document.getElementById('btn-mina-sidor').classList.add('active');
+      }
+    }
+
+    function toggleMenu() {
+      const overlay = document.getElementById('menu-overlay');
+      const isOpen = overlay.classList.contains('open');
+      closeOverlays();
+      views.forEach(v => document.getElementById('view-' + v).classList.remove('active'));
+      if (!isOpen) {
+        overlay.classList.add('open');
+        document.getElementById('btn-meny').classList.add('active');
+      } else {
+        document.getElementById('view-profil').classList.add('active');
+        document.getElementById('btn-mina-sidor').classList.add('active');
+      }
+    }
+
+    function toggleAccordion(listId, signId) {
+      const list = document.getElementById(listId);
+      const sign = document.getElementById(signId);
+      const open = list.classList.toggle('open');
+      if (sign) sign.textContent = open ? '–' : '+';
+    }
+
+    function toggleSection(contentId, chevronId) {
+      const content = document.getElementById(contentId);
+      const chevron = document.getElementById(chevronId);
+      if (contentId === 'term-body') {
+        const hidden = content.style.display === 'none';
+        content.style.display = hidden ? 'block' : 'none';
+        if (chevron) chevron.classList.toggle('rotated');
+        return;
+      }
+      content.classList.toggle('open');
+      if (chevron) chevron.classList.toggle('rotated');
+    }
+
+    function switchValTab(tab) {
+      const valBtn = document.getElementById('tab-val-btn');
+      const favBtn = document.getElementById('tab-fav-btn');
+      const valBox = document.getElementById('tab-val-content');
+      const favBox = document.getElementById('tab-fav-content');
+      if (tab === 'val') {
+        valBtn.classList.add('active');
+        favBtn.classList.remove('active');
+        valBox.style.display = 'block';
+        favBox.style.display = 'none';
+      } else {
+        favBtn.classList.add('active');
+        valBtn.classList.remove('active');
+        favBox.style.display = 'block';
+        valBox.style.display = 'none';
+      }
+    }
+
+    function runMenuSearch() {
+      const q = document.getElementById('menu-search-input').value.trim();
+      openModal('Sökresultat', q ? `Visar resultat för "${q}".` : 'Skriv ett sökord, till exempel "viktiga datum".');
+    }
+
+    function openModal(title, text) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-text').textContent = text;
+      document.getElementById('modal-backdrop').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.remove('open');
+    }
+  </script>
+</body>
+</html>
