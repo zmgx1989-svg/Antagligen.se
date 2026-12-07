@@ -433,17 +433,43 @@
       font-size: 16px;
     }
 
-    .reply-status {
+    .reply-options {
       margin-top: 12px;
-      font-size: 15px;
-      font-weight: 700;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      background: #f8fafc;
+      padding: 10px 14px;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
     }
 
-    .reply-yes {
-      color: #15693b;
+    .radio-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #1f2937;
+      cursor: pointer;
+    }
+
+    .radio-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: #0e6078;
+    }
+
+    .save-reply-btn {
+      margin-top: 10px;
+      background-color: #0e6078;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      padding: 10px 16px;
+      font-size: 15px;
       font-weight: 700;
-      font-size: 16px;
-      margin-top: 2px;
+      cursor: pointer;
     }
 
     .status-obehorig {
@@ -834,7 +860,7 @@
           <div class="card-top" onclick="toggleSection('c1-extra', 'c1-chev')">
             <div class="title-group">
               <span class="rank-badge">1</span>
-              <h3 class="course-title"> Byggteknik högskoleingenjör</h3>
+              <h3 class="course-title">Byggteknik, högskoleingenjör</h3>
             </div>
             <svg id="c1-chev" class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
               <polyline points="6 9 12 15 18 9"></polyline>
@@ -842,9 +868,18 @@
           </div>
           <div class="course-details">180 högskolepoäng, Malmö universitet, Studieort: Malmö</div>
           <div class="spec-text">Specificering: Bilaga till anmälan krävs</div>
-          <div class="status-antagen">ANTAGEN</div>
-          <div class="reply-status">Du har svarat</div>
-          <div class="reply-yes">JA</div>
+          <div id="c1-status" class="status-antagen">ANTAGEN</div>
+          <div id="c1-reply-box">
+            <div class="reply-options">
+              <label class="radio-label">
+                <input type="radio" name="reply-c1" value="ja" checked> JA
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="reply-c1" value="nej"> NEJ
+              </label>
+            </div>
+            <button class="save-reply-btn" onclick="saveReply(1)">Spara</button>
+          </div>
           <div id="c1-extra" class="extra-details">
             <p><strong>Anmälningskod:</strong> MAU-18402</p>
             <p><strong>Studietakt:</strong> Helfart (100%), Dagtid</p>
@@ -1148,6 +1183,31 @@
         valBtn.classList.remove('active');
         favBox.style.display = 'block';
         valBox.style.display = 'none';
+      }
+    }
+
+    function saveReply(courseIndex) {
+      const selected = document.querySelector(`input[name="reply-c${courseIndex}"]:checked`);
+      const choice = selected ? selected.value : 'ja';
+      const statusEl = document.getElementById(`c${courseIndex}-status`);
+      const replyBox = document.getElementById(`c${courseIndex}-reply-box`);
+
+      if (choice === 'ja') {
+        if (statusEl) {
+          statusEl.textContent = 'ANTAGEN';
+          statusEl.className = 'status-antagen';
+        }
+        if (replyBox) {
+          replyBox.remove();
+        }
+      } else {
+        if (statusEl) {
+          statusEl.textContent = 'TACKAT NEJ';
+          statusEl.className = 'status-obehorig';
+        }
+        if (replyBox) {
+          replyBox.remove();
+        }
       }
     }
 
