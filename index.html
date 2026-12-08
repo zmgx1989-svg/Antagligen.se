@@ -479,6 +479,62 @@
       font-size: 16px;
     }
 
+    .status-struken {
+      margin-top: 16px;
+      color: #8b1e24;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.3px;
+    }
+
+    .anmal-igen-btn {
+      margin-top: 10px;
+      background: none;
+      border: none;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 500;
+      color: #111827;
+      cursor: pointer;
+    }
+
+    .anmal-igen-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: #0e6078;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .struken-info-box {
+      margin-top: 14px;
+      background-color: #f3f4f6;
+      padding: 14px;
+      border-radius: 4px;
+      color: #374151;
+    }
+
+    .struken-info-title {
+      font-size: 18px;
+      font-weight: 500;
+      color: #374151;
+      margin-bottom: 8px;
+    }
+
+    .struken-info-text {
+      font-size: 15px;
+      line-height: 1.45;
+      color: #374151;
+    }
+
     .extra-details {
       display: none;
       margin-top: 14px;
@@ -897,10 +953,16 @@
             </svg>
           </div>
           <div class="course-details">180 högskolepoäng, Högskolan Väst, Studieort: TROLLHÄTTAN</div>
-          <div class="status-obehorig">OBEHÖRIG</div>
+          <div class="status-struken">STRUKEN</div>
+          <button type="button" class="anmal-igen-btn" onclick="openModal('Anmäl igen', 'Du kan söka utbildningen igen i nästa antagningsomgång.')">
+            <span class="anmal-igen-icon">↻</span>
+            <span>Anmäl igen</span>
+          </button>
           <div id="c2-extra" class="extra-details">
-            <p><strong>Anmälningskod:</strong> HV-91204</p>
-            <p><strong>Bedömning:</strong> Behörighetskravet är inte uppfyllt.</p>
+            <div class="struken-info-box">
+              <div class="struken-info-title">Antagningsinformation - STRUKEN</div>
+              <p class="struken-info-text">Du kommer inte att erbjudas någon plats eller reservplats på den här utbildningen. Förklaring:</p>
+            </div>
           </div>
         </div>
 
@@ -915,10 +977,16 @@
             </svg>
           </div>
           <div class="course-details">6 högskolepoäng, Umeå universitet, Studieort: Umeå</div>
-          <div class="status-obehorig">OBEHÖRIG</div>
+          <div class="status-struken">STRUKEN</div>
+          <button type="button" class="anmal-igen-btn" onclick="openModal('Anmäl igen', 'Du kan söka utbildningen igen i nästa antagningsomgång.')">
+            <span class="anmal-igen-icon">↻</span>
+            <span>Anmäl igen</span>
+          </button>
           <div id="c3-extra" class="extra-details">
-            <p><strong>Anmälningskod:</strong> UMU-44019</p>
-            <p><strong>Bedömning:</strong> Behörighetskravet är inte uppfyllt.</p>
+            <div class="struken-info-box">
+              <div class="struken-info-title">Antagningsinformation - STRUKEN</div>
+              <p class="struken-info-text">Du kommer inte att erbjudas någon plats eller reservplats på den här utbildningen. Förklaring:</p>
+            </div>
           </div>
         </div>
       </div>
