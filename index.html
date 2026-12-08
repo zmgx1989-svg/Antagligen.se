@@ -481,7 +481,7 @@
 
     .status-struken {
       margin-top: 16px;
-      color: #8b1e24;
+      color: #dc2626;
       font-weight: 800;
       font-size: 15px;
       letter-spacing: 0.3px;
@@ -912,7 +912,8 @@
           </div>
         </div>
 
-        <div class="course-card">
+        <!-- VAL 1 -->
+        <div id="card-1" class="course-card">
           <div class="card-top" onclick="toggleSection('c1-extra', 'c1-chev')">
             <div class="title-group">
               <span class="rank-badge">1</span>
@@ -942,7 +943,8 @@
           </div>
         </div>
 
-        <div class="course-card">
+        <!-- VAL 2 -->
+        <div id="card-2" class="course-card">
           <div class="card-top" onclick="toggleSection('c2-extra', 'c2-chev')">
             <div class="title-group">
               <span class="rank-badge">2</span>
@@ -953,19 +955,25 @@
             </svg>
           </div>
           <div class="course-details">180 högskolepoäng, Högskolan Väst, Studieort: TROLLHÄTTAN</div>
-          <div class="status-struken">STRUKEN</div>
-          <button type="button" class="anmal-igen-btn" onclick="openModal('Anmäl igen', 'Du kan söka utbildningen igen i nästa antagningsomgång.')">
-            <span class="anmal-igen-icon">↻</span>
-            <span>Anmäl igen</span>
-          </button>
-          <div id="c2-extra" class="extra-details">
-            <div class="struken-info-box">
-              <div class="struken-info-title">Antagningsinformation - STRUKEN</div>
-              <p class="struken-info-text">Du kommer inte att erbjudas någon plats eller reservplats på den här utbildningen. Förklaring:</p>
+          <div id="c2-status" class="status-antagen">ANTAGEN</div>
+          <div id="c2-reply-box">
+            <div class="reply-options">
+              <label class="radio-label">
+                <input type="radio" name="reply-c2" value="ja" checked> JA
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="reply-c2" value="nej"> NEJ
+              </label>
             </div>
+            <button class="save-reply-btn" onclick="saveReply(2)">Spara</button>
+          </div>
+          <div id="c2-extra" class="extra-details">
+            <p><strong>Anmälningskod:</strong> HV-19210</p>
+            <p><strong>Studietakt:</strong> Helfart (100%), Dagtid</p>
           </div>
         </div>
 
+        <!-- VAL 3 -->
         <div class="course-card">
           <div class="card-top" onclick="toggleSection('c3-extra', 'c3-chev')">
             <div class="title-group">
@@ -983,6 +991,83 @@
             <span>Anmäl igen</span>
           </button>
           <div id="c3-extra" class="extra-details">
+            <div class="struken-info-box">
+              <div class="struken-info-title">Antagningsinformation - STRUKEN</div>
+              <p class="struken-info-text">Du kommer inte att erbjudas någon plats eller reservplats på den här utbildningen. Förklaring:</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- VAL 4 -->
+        <div class="course-card">
+          <div class="card-top" onclick="toggleSection('c4-extra', 'c4-chev')">
+            <div class="title-group">
+              <span class="rank-badge">4</span>
+              <h3 class="course-title">Tillämpad dataanalys för ingenjörer</h3>
+            </div>
+            <svg id="c4-chev" class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+          <div class="course-details">7,5 högskolepoäng, Luleå tekniska universitet, Studieort: Luleå</div>
+          <div class="spec-text">Som fristående kurs</div>
+          <div class="status-struken">STRUKEN</div>
+          <button type="button" class="anmal-igen-btn" onclick="openModal('Anmäl igen', 'Du kan söka utbildningen igen i nästa antagningsomgång.')">
+            <span class="anmal-igen-icon">↻</span>
+            <span>Anmäl igen</span>
+          </button>
+          <div id="c4-extra" class="extra-details">
+            <div class="struken-info-box">
+              <div class="struken-info-title">Antagningsinformation - STRUKEN</div>
+              <p class="struken-info-text">Du kommer inte att erbjudas någon plats eller reservplats på den här utbildningen. Förklaring:</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- VAL 5 -->
+        <div class="course-card">
+          <div class="card-top" onclick="toggleSection('c5-extra', 'c5-chev')">
+            <div class="title-group">
+              <span class="rank-badge">5</span>
+              <h3 class="course-title">Senare del av Datateknik, högskoleingenjör</h3>
+            </div>
+            <svg id="c5-chev" class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+          <div class="course-details">180 högskolepoäng, Linnéuniversitetet, Studieort: VÄXJÖ</div>
+          <div class="spec-text">Specificering: Bilaga till anmälan krävs</div>
+          <div class="status-struken">STRUKEN</div>
+          <button type="button" class="anmal-igen-btn" onclick="openModal('Anmäl igen', 'Du kan söka utbildningen igen i nästa antagningsomgång.')">
+            <span class="anmal-igen-icon">↻</span>
+            <span>Anmäl igen</span>
+          </button>
+          <div id="c5-extra" class="extra-details">
+            <div class="struken-info-box">
+              <div class="struken-info-title">Antagningsinformation - STRUKEN</div>
+              <p class="struken-info-text">Du kommer inte att erbjudas någon plats eller reservplats på den här utbildningen. Förklaring:</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- VAL 6 -->
+        <div class="course-card">
+          <div class="card-top" onclick="toggleSection('c6-extra', 'c6-chev')">
+            <div class="title-group">
+              <span class="rank-badge">6</span>
+              <h3 class="course-title">Teknisk bastermin: Byggnadsutformning med arkitektur</h3>
+            </div>
+            <svg id="c6-chev" class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+          <div class="course-details">30 förutbildningspoäng, Jönköping University, Studieort: Jönköping</div>
+          <div class="status-struken">STRUKEN</div>
+          <button type="button" class="anmal-igen-btn" onclick="openModal('Anmäl igen', 'Du kan söka utbildningen igen i nästa antagningsomgång.')">
+            <span class="anmal-igen-icon">↻</span>
+            <span>Anmäl igen</span>
+          </button>
+          <div id="c6-extra" class="extra-details">
             <div class="struken-info-box">
               <div class="struken-info-title">Antagningsinformation - STRUKEN</div>
               <p class="struken-info-text">Du kommer inte att erbjudas någon plats eller reservplats på den här utbildningen. Förklaring:</p>
@@ -1254,6 +1339,41 @@
       }
     }
 
+    function markAsStruken(courseIndex) {
+      const statusEl = document.getElementById(`c${courseIndex}-status`);
+      const replyBox = document.getElementById(`c${courseIndex}-reply-box`);
+      const cardEl = document.getElementById(`card-${courseIndex}`);
+      const extraEl = document.getElementById(`c${courseIndex}-extra`);
+
+      if (statusEl) {
+        statusEl.textContent = 'STRUKEN';
+        statusEl.className = 'status-struken';
+      }
+      if (replyBox) {
+        replyBox.remove();
+      }
+      if (cardEl && !cardEl.querySelector('.anmal-igen-btn')) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'anmal-igen-btn';
+        btn.onclick = () => openModal('Anmäl igen', 'Du kan söka utbildningen igen i nästa antagningsomgång.');
+        btn.innerHTML = `<span class="anmal-igen-icon">↻</span><span>Anmäl igen</span>`;
+        if (extraEl) {
+          cardEl.insertBefore(btn, extraEl);
+        } else {
+          cardEl.appendChild(btn);
+        }
+      }
+      if (extraEl) {
+        extraEl.innerHTML = `
+          <div class="struken-info-box">
+            <div class="struken-info-title">Antagningsinformation - STRUKEN</div>
+            <p class="struken-info-text">Du kommer inte att erbjudas någon plats eller reservplats på den här utbildningen. Förklaring:</p>
+          </div>
+        `;
+      }
+    }
+
     function saveReply(courseIndex) {
       const selected = document.querySelector(`input[name="reply-c${courseIndex}"]:checked`);
       const choice = selected ? selected.value : 'ja';
@@ -1269,13 +1389,17 @@
           replyBox.remove();
         }
       } else {
-        if (statusEl) {
-          statusEl.textContent = 'TACKAT NEJ';
-          statusEl.className = 'status-obehorig';
-        }
-        if (replyBox) {
-          replyBox.remove();
-        }
+        markAsStruken(courseIndex);
+      }
+
+      // Svarar man på val 1 -> val 2 blir röd STRUKEN direkt
+      if (courseIndex === 1) {
+        markAsStruken(2);
+      }
+
+      // Väljer/svarar man på val 2 -> val 1 blir röd STRUKEN också
+      if (courseIndex === 2) {
+        markAsStruken(1);
       }
     }
 
